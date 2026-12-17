@@ -92,17 +92,8 @@ export function openGuide(crop, button, context) {
   const source = document.querySelector("#guide-source");
   source.href = guide.source.url;
   source.textContent = `${guide.source.title} ↗`;
-  let exa = document.querySelector("#guide-exa");
-  if (!exa) {
-    exa = document.createElement("a");
-    exa.id = "guide-exa";
-    exa.target = "_blank";
-    exa.rel = "noopener noreferrer";
-    source.insertAdjacentElement("afterend", exa);
-  }
-  const q = encodeURIComponent(`${guide.name} farming procedure step by step local climate atmosphere temperature ${Math.round(data.temperature)}C humidity ${Math.round(data.humidity)}% soil pH ${data.ph.toFixed(1)} Nepal site:.org OR site:.edu OR Nepal`);
-  exa.href = `https://www.google.com/search?q=${q}`;
-  exa.textContent = neMode ? "विस्तृत प्रक्रिया वेबमा खोज्नुहोस् ↗" : "Search detailed procedure on web ↗";
+  const exa = document.querySelector("#guide-exa");
+  if (exa) exa.remove();
   const h3s = guidePanel.querySelectorAll("h3[data-i18n]");
   // keep static labels handled by applyLang on page, but also update guide-specific headings
   const neMode = lang()==='ne';
