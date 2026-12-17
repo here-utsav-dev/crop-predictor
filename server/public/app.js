@@ -2,6 +2,20 @@ import { getCropGuide } from "./crop-guides.js";
 import { openGuide, closeGuide } from "./guide-panel.js";
 import { t } from "./i18n.js";
 
+let lang = localStorage.getItem("lang") || "ne";
+function ui(key, fallback){ return t(key, lang) || fallback; }
+function applyLang(){
+  document.documentElement.lang = lang === "ne" ? "ne" : "en";
+  const toggle = document.querySelector("#lang-toggle");
+  if (toggle) {
+    toggle.textContent = lang === "ne" ? "English" : "नेपाली";
+    toggle.title = lang === "ne" ? "Switch to English" : "नेपालीमा बदल्नुहोस्";
+  }
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=t(el.dataset.i18n, lang); if(v) el.textContent=v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=t(el.dataset.i18nHtml, lang); if(v) el.innerHTML=v; });
+}
+
+
 const form = document.querySelector("#location-form");
 const latInput = document.querySelector("#lat");
 const lonInput = document.querySelector("#lon");
@@ -199,19 +213,18 @@ function render(response, lat, lon, local = Boolean(response.region && !response
   area.hidden = !local;
   if (local) {
     const nepal = data.region.country === "Nepal";
-    area.querySelector("h3").textContent = data.region.name + " जिल्ला";
-    area.querySelector("p").textContent = (nepal
-      ? "२०२४/२५ मा छ प्रमुख अन्नबालीको रोपिएको क्षेत्रफल।"
-      : "२०२०–२२ को औसत वार्षिक रोपिएको क्षेत्रफल (१७ बाली)।") +
-      " सबै मौसम समेटिएको। आफ्नो खेतको माटो, पानी र उचाइ जाँच गर्नुहोस्।";
+    area.querySelector("h3").textContent = data.region.name + (lang==='ne'?" जिल्ला":" district");
+    area.querySelector("p").textContent = nepal
+      ? (lang==='ne'?"२०२४/२५ मा छ प्रमुख अन्नबालीको रोपिएको क्षेत्रफल। सबै मौसम समेटिएको। आफ्नो खेतको माटो, पानी र उचाइ जाँच गर्नुहोस्।":"Planted area among six cereals in 2024/25. All seasons combined. Check soil, water and elevation at your field.")
+      : (lang==='ne'?"२०२०–२२ को औसत वार्षिक रोपिएको क्षेत्रफल (१७ बाली)। सबै मौसम समेटिएको। आफ्नो खेतको माटो, पानी र उचाइ जाँच गर्नुहोस्।":"Average annual planted area among 17 tracked crops, 2020–22. All seasons combined. Check soil, water and elevation at your field.");
     area.querySelector("a").href = nepal
       ? "https://chitwan.ado.gov.np/sites/default/files/publication-file/URL%20Stat%20Book%20%202083%2003%2016%20_blzj7t6_0.pdf#page=21"
       : "https://ckandev.indiadataportal.com/dataset/area-production-yield-apy/resource/f980409d-49a2-42ae-9eb0-182365005c04";
   }
   const heading = document.querySelector(".list-heading");
   heading.hidden = !data.crops.length;
-  heading.firstElementChild.textContent = local ? "रोपिएको क्षेत्रफल अनुसार" : ui("list.reco","सिफारिस गरिएका बाली");
-  heading.lastElementChild.textContent = local ? "हेक्टर" : "स्कोर";
+  heading.firstElementChild.textContent = local ? (lang==='ne'?"रोपिएको क्षेत्रफल अनुसार":"By planted area") : ui("list.reco","सिफारिस गरिएका बाली");
+  heading.lastElementChild.textContent = local ? (lang==='ne'?"हेक्टर":"HECTARES") : ui("list.score","स्कोर");
   document.querySelector(".guide-hint").hidden = !data.crops.length;
 
   data.crops.slice(0, 5).forEach((crop, index) => {
@@ -231,7 +244,7 @@ function render(response, lat, lon, local = Boolean(response.region && !response
     name.textContent = getCropGuide(crop.crop)?.name ?? crop.crop.replaceAll("_", " ");
     const action = document.createElement("span");
     action.className = "crop-action";
-    action.textContent = "उब्जाउने मार्गदर्शन →";
+    action.textContent = lang==='ne' ? "उब्जाउने मार्गदर्शन →" : "Growing guide →";
     name.append(action);
     const value = document.createElement("span");
     value.className = "crop-score";
@@ -243,13 +256,23 @@ function render(response, lat, lon, local = Boolean(response.region && !response
   document.querySelector("#soil-note").hidden = !data.ph_is_default;
   const place = data.place ?? {};
   subtitle.textContent = [
-    place.nearbyCity && "नजिकै " + place.nearbyCity,
-    place.district && place.district + " जिल्ला",
+    place.nearbyCity && (lang==='ne'?"नजिकै ":"Near ") + place.nearbyCity,
+    place.district && place.district + (lang==='ne'?" जिल्ला":" district"),
     place.country ?? place.nearbyCountry,
-  ].filter(Boolean).join(", ") || `नतिजा: ${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
+  ].filter(Boolean).join(", ") || (lang==='ne'?`नतिजा: ${lat.toFixed(4)}°, ${lon.toFixed(4)}°`:`Results for ${lat.toFixed(4)}°, ${lon.toFixed(4)}°`);
   empty.hidden = true;
   results.hidden = false;
 }
+
+document.querySelector("#lang-toggle")?.addEventListener("click", () => {
+  lang = lang === "ne" ? "en" : "ne";
+  localStorage.setItem("lang", lang);
+  applyLang();
+  // rerender dynamic texts
+  if (resultContext) render(resultContext.data, resultContext.lat, resultContext.lon);
+  else resetResults();
+});
+applyLang();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
