@@ -100,9 +100,9 @@ export function openGuide(crop, button, context) {
     exa.rel = "noopener noreferrer";
     source.insertAdjacentElement("afterend", exa);
   }
-  const q = encodeURIComponent(`${guide.name} farming procedure local climate atmosphere temperature ${Math.round(data.temperature)}C humidity ${Math.round(data.humidity)}% soil pH ${data.ph.toFixed(1)} Nepal`);
-  exa.href = `https://exa.ai/search?q=${q}`;
-  exa.textContent = neMode ? "Exa मा विस्तृत प्रक्रिया खोज्नुहोस् ↗" : "Search detailed procedure on Exa ↗";
+  const q = encodeURIComponent(`${guide.name} farming procedure step by step local climate atmosphere temperature ${Math.round(data.temperature)}C humidity ${Math.round(data.humidity)}% soil pH ${data.ph.toFixed(1)} Nepal site:.org OR site:.edu OR Nepal`);
+  exa.href = `https://www.google.com/search?q=${q}`;
+  exa.textContent = neMode ? "विस्तृत प्रक्रिया वेबमा खोज्नुहोस् ↗" : "Search detailed procedure on web ↗";
   const h3s = guidePanel.querySelectorAll("h3[data-i18n]");
   // keep static labels handled by applyLang on page, but also update guide-specific headings
   const neMode = lang()==='ne';
