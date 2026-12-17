@@ -1,0 +1,14 @@
+site,lat,lon,district,first_by_area,hectares,climate_first,review,pH_source
+Biratnagar,26.45,87.27,Morang,rice,87139,rice,retained,default
+Janakpur,26.73,85.92,Dhanusha,rice,40670,rice,retained,default
+Chitwan,27.6,84.35,Chitawan,rice,29235,rice,retained,SoilGrids
+Pokhara,28.21,83.99,Kaski,rice,16590,rice,retained,SoilGrids
+Butwal,27.7,83.45,Rupandehi,rice,60576,rice,retained,SoilGrids
+Jumla,29.28,82.18,Jumla,maize,4450,lentil,revised,SoilGrids
+Dhangadhi,28.7,80.59,Kailali,rice,69676,rice,unavailable,SoilGrids
+Kathmandu,27.71,85.32,Kathmandu,maize,6305,rice,unavailable,default
+Jomsom,28.78,83.73,Mustang,buckwheat,356,outside range,skipped,SoilGrids
+Nashik,20,73.79,Nashik,maize,211630.1,rice,unavailable,default
+Ludhiana,30.9,75.85,Ludhiana,rice,258700,pigeonpeas,revised,default
+Jaisalmer,26.92,70.91,Jaisalmer,guar,484679.7,mothbeans,retained,default
+Thanjavur,10.79,79.14,Thanjavur,rice,219451.7,rice,revised,default

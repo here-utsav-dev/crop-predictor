@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ne">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8f4" />
+    <meta
+      name="description"
+      content="हावापानी र माटो डेटाको आधारमा स्थानअनुसार बाली तुलना गर्नुहोस् र व्यावहारिक उब्जाउने मार्गदर्शन पढ्नुहोस्।"
+    />
+    <title>Sprout — Crop planner</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#location-form">स्थानमा जानुहोस्</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sprout home"
+        >sprout<span>.</span></a
+      >
+      <nav aria-label="मुख्य नेभिगेसन">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">नेपाली</button>
+        <a href="#how-it-works" data-i18n="nav.about">बारेमा</a>
+        <a
+          href="https://github.com/hackergod957/cropPredictor"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="nav.github">GitHub ↗</a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow" data-i18n="intro.eyebrow">CROP PLANNER</p>
+          <h1 id="page-title" data-i18n-html="intro.title">What should you<br /><em>grow here?</em></h1>
+          <p class="intro-copy" data-i18n="intro.copy">
+            Compare local crops, explore growing conditions and get a step-by-step planting guide.
+          </p>
+        </div>
+        <img class="valley" src="/valley.svg" alt="" />
+      </section>
+
+      <section class="workspace" aria-label="Crop planner">
+        <div class="location-panel">
+          <div class="panel-heading">
+            <span class="step">01</span>
+            <div>
+              <h2>Choose a location</h2>
+              <p>Click the map, drag the pin, or enter coordinates.</p>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <div id="map" aria-label="Location map"></div>
+            <span class="map-hint">Click to move the pin</span>
+          </div>
+          <form id="location-form">
+            <div class="coordinates">
+              <label for="lat"
+                >Latitude<input
+                  id="lat"
+                  name="lat"
+                  type="number"
+                  min="-90"
+                  max="90"
+                  step="any"
+                  required
+                  value="27.60"
+              /></label>
+              <label for="lon"
+                >Longitude<input
+                  id="lon"
+                  name="lon"
+                  type="number"
+                  min="-180"
+                  max="180"
+                  step="any"
+                  required
+                  value="84.35"
+              /></label>
+            </div>
+            <div class="location-tools">
+              <button type="button" id="locate">Use my location</button>
+              <button type="button" id="chitwan">
+                उदाहरण: चितवन, नेपाल
+              </button>
+            </div>
+            <button class="primary" id="submit" type="submit">
+              <span >बाली तुलना गर्नुहोस्</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite">
+            चितवन छानिएको छ। अर्को ठाउँ जाँच्न पिन सार्नुहोस्।
+          </p>
+        </div>
+
+        <div class="results-panel" aria-busy="false">
+          <div class="panel-heading">
+            <span class="step">02</span>
+            <div>
+              <h2 >बाली सुझावहरू</h2>
+              <p id="result-subtitle" >हावापानी र माटोका आधारमा।</p>
+            </div>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <svg class="empty-mark" aria-hidden="true" viewBox="0 0 200 145">
+              <circle cx="100" cy="77" r="65" fill="#e2f2dc"/>
+              <circle cx="141" cy="40" r="18" fill="#ffcd69"/>
+              <path d="M25 115Q101 75 175 115" fill="#aacd69"/>
+              <path d="M44 115Q129 81 187 115" fill="#69ae68"/>
+              <g class="shoot">
+                <path d="M101 78Q48 82 48 33Q98 32 101 78" fill="#79b943"/>
+                <path d="M100 68Q98 18 157 19Q156 70 100 68" fill="#168359"/>
+                <path d="M100 113V76Q103 52 137 34M100 85Q87 62 65 49" stroke="#164e3b" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+              <path d="M26 115H178M71 125H130" stroke="#164e3b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 67v12m-6-6h12m134-8v14m-7-7h14M77 14v10m-5-5h10" stroke="#d69a31" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <h3 id="empty-title">तपाईंको नतिजा यहाँ देखिनेछ।</h3>
+            <p id="empty-copy">
+              स्थान छान्नुहोस् र <strong>बाली तुलना गर्नुहोस्</strong> थिच्नुहोस्।<br />पछि बालीमा क्लिक गरेर उब्जाउने मार्गदर्शन पढ्नुहोस्।
+            </p>
+            <span class="empty-note" >खाता आवश्यक छैन</span>
+          </div>
+          <div id="results" hidden>
+            <p class="section-label" >वार्षिक औसत</p>
+            <div id="conditions" class="conditions"></div>
+            <p id="range-warning" class="soil-note" hidden></p>
+            <div id="rank-mode" hidden>
+              <button type="button" aria-pressed="true" >जिल्लाका बाली</button>
+              <button type="button" aria-pressed="false" >सिफारिसहरू</button>
+            </div>
+            <div id="district-summary" hidden>
+              <h3></h3><p></p><a target="_blank" rel="noopener noreferrer">बाली अभिलेख हेर्नुहोस् ↗</a>
+            </div>
+            <div class="list-heading">
+              <span >सिफारिस गरिएका बाली</span><span>स्कोर</span>
+            </div>
+            <ol id="crop-list"></ol>
+            <p class="guide-hint">
+              रोपाइँ, पानी र कटानी नोटका लागि बाली छान्नुहोस्।
+            </p>
+            <p id="soil-note" class="soil-note" hidden>
+              माटोको डेटा उपलब्ध भएन। यी नतिजामा पूर्वनिर्धारित pH 6.5 प्रयोग गरिएको छ।
+            </p>
+          </div>
+          <div class="caution">
+            <p data-i18n="caution">
+              रोपिएको क्षेत्र र मोडेल स्कोरले उत्पादन पक्कै गर्न सक्दैन। हावापानी वार्षिक औसत हो र तपाईंको बाली मौसमभन्दा फरक हुन सक्छ।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="farming-guide"
+        class="farming-guide"
+        aria-labelledby="guide-title"
+        hidden
+      >
+        <div class="guide-header">
+          <div>
+            <p class="eyebrow">03 / GROWING NOTES</p>
+            <h2 id="guide-title" tabindex="-1"></h2>
+            <p id="guide-system"></p>
+          </div>
+          <button
+            id="close-guide"
+            type="button"
+            aria-label="मार्गदर्शन बन्द गर्नुहोस्"
+          >
+            Close ×
+          </button>
+        </div>
+        <p id="guide-location" class="guide-location"></p>
+        <div class="guide-body">
+          <aside class="field-notes">
+            <section id="rain-profile" hidden>
+              <h3 >वर्षभरि वर्षा</h3>
+              <p id="rain-summary"></p>
+              <div id="rain-bars"></div>
+              <small >NASA POWER · महिनाको औसत दैनिक वर्षा</small>
+            </section>
+            <section class="field-tip"><h3 >खेत टिप</h3><p id="field-tip"></p></section>
+          </aside>
+          <ol id="guide-steps" class="guide-steps"></ol>
+        </div>
+        <div class="guide-footer">
+          <p>
+            यो यस बालीको सामान्य मार्गदर्शन हो। रोपाइँ मिति, जात, दूरी र इनपुट दर स्थानीय कृषि कार्यालयसँग पुष्टि गर्नुहोस्। यी नोट तपाईंको खेतको विशेष योजना होइनन्।
+          </p>
+          <a id="guide-source" target="_blank" rel="noopener noreferrer"
+            >Read the source ↗</a
+          >
+        </div>
+      </section>
+
+      <section id="how-it-works" class="about">
+        <div>
+          <p class="eyebrow" >SPROUT बारे</p>
+          <h2 >सानो परियोजना,<br />उपयोगी प्रश्नसहित।</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            Sprout ले हावापानी र माटोको डेटाले बाली छनोट संकुचित गर्न मद्दत गर्छ कि भनेर हेर्छ। यसले NASA POWER हावापानी डेटा, SoilGrids माटो pH र बाली सिफारिस डेटासेटमा तालिमिएको XGBoost मोडेल प्रयोग गर्छ।
+          </p>
+          <p data-i18n="about.p2">
+            मोडेलले तापक्रम, आर्द्रता, वर्षा र माटो pH प्रयोग गर्छ। यसले सिंचाइ, पोषकतत्व, स्थानीय जात वा खेती अभ्यास हेर्दैन। जिल्ला तथ्यांक अलग तुलना हुन्। स्थानीय कृषि कार्यालयसँग पुष्टि गर्नुहोस्।
+          </p>
+          <a
+            href="https://github.com/hackergod957/cropPredictor#readme"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Read the setup notes and limitations ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/">sprout<span>.</span></a>
+      <span>A Hack Club project</span>
+      <a
+        href="https://github.com/hackergod957/cropPredictor"
+        target="_blank"
+        rel="noopener noreferrer"
+      >GitHub ↗</a>
+    </footer>
+  </body>
+</html>

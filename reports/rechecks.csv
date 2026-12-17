@@ -1,0 +1,4 @@
+country,region,place,latitude,longitude,status,review,pH_source,months,mean_C,monthly_mm,elevation_m,original_first,first,second,third,fourth,fifth,AI_tip_method_pairs
+Bangladesh,Rajshahi,Rajshahi,24.37,88.6,OK,revised,default,12,25.67,116.1,19.46,coffee,coffee,maize,banana,jute,mango,5
+India,Punjab,Ludhiana,30.9,75.85,OK,unavailable,default,12,25.33,55.0,240.26,mothbeans,mothbeans,lentil,maize,kidneybeans,blackgram,0
+Nepal,Bagmati,Kathmandu,27.71,85.32,OK,unavailable,default,12,19.08,90.3,1269.39,maize,maize,pigeonpeas,kidneybeans,lentil,chickpea,0

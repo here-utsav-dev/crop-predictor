@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#bce1db"/><stop offset=".68" stop-color="#fff2ce"/>
+  </linearGradient>
+  <linearGradient id="slope" x2=".2" y2="1">
+   <stop stop-color="#ccda62"/><stop offset="1" stop-color="#6ea841"/>
+  </linearGradient>
+  <g id="tree">
+   <path fill="#155a46" d="M0 0Q-25 0 0-100Q26-4 0 0"/>
+   <path fill="#073f36" d="M0-100Q26-4 0 0V10H-3Z"/>
+  </g>
+  <g id="grove">
+   <use href="#tree" transform="translate(-21 1) scale(.63)"/>
+   <use href="#tree"/><use href="#tree" transform="translate(21 5) scale(.78)"/>
+  </g>
+  <path id="bird" d="M0 0q8-3 13 6 5-11 14-10" stroke="#22534b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <pattern id="rows" width="17" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-21)">
+   <rect width="17" height="5" fill="#efbf51"/>
+  </pattern>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h860v340H0z"/>
+ <circle cx="554" cy="116" r="73" fill="#ffe18a"/>
+ <circle cx="554" cy="116" r="62" fill="#ffbd49"/>
+ <g fill="#fffae6" opacity=".84">
+  <path d="M625 87q16-11 42-10 29-41 67-7 30-5 44 17Z"/>
+  <path d="M189 117q26-17 42-14 15-26 50-9 27-3 38 13l54 10Z"/>
+  <path d="M484 136l63-7 58 7Z"/>
+ </g>
+ <g class="birds">
+  <use href="#bird" x="402" y="68"/><use href="#bird" transform="translate(450 86) scale(.7)"/><use href="#bird" transform="translate(367 90) scale(.56)"/>
+ </g>
+ <path fill="#91bcb0" d="M0 199L195 166 268 131 327 164 433 110 529 169 612 128 654 147 766 98 860 137V340H0"/>
+ <path fill="#5d9986" d="M0 208Q180 109 407 193Q495 135 579 172Q678 106 860 133V340H0"/>
+ <path fill="#347a62" d="M0 256Q140 109 376 178T860 117V340H0"/>
+ <path fill="#ffda70" d="M0 260Q177 116 455 209T860 220V340H0"/>
+ <path fill="url(#rows)" d="M0 260Q177 116 455 209T860 220V340H0"/>
+ <use href="#grove" transform="translate(704 172) scale(.8)"/>
+ <g transform="translate(565 154)">
+  <path fill="#fff3cf" d="M0 21L21 0H99V53H0Z"/>
+  <path fill="#edbf7f" d="M39 20h61v31H39z"/>
+  <path fill="#bd542e" d="M-6 23L17-3H84L107 23H37L18 3 1 23Z"/>
+  <path fill="#753927" d="M76 0v-13h8V6Z"/>
+  <path fill="#254f40" d="M12 51V29H25V51M49 29h10v11H49M74 29h10v11H74"/>
+ </g>
+ <use href="#grove" transform="translate(536 204) scale(.54)"/>
+ <path fill="url(#slope)" d="M40 340Q392 211 860 145V340"/>
+ <g fill="none" stroke="#e7ee88" stroke-width="5">
+  <path d="M248 340Q399 253 756 162M365 340Q498 242 800 155M475 340Q611 221 835 151M586 340Q727 206 860 154M691 340Q757 251 860 180"/>
+ </g>
+ <path fill="#458a44" d="M0 207Q300 176 620 340H0"/>
+ <path fill="#216449" d="M0 218Q249 207 545 340H0"/>
+ <path fill="#104b3b" d="M0 264Q238 222 444 340H0"/>
+ <use href="#grove" transform="translate(316 268) scale(.79)"/>
+ <use href="#grove" transform="translate(795 245) scale(1.43)"/>
+ <path fill="#185c41" d="M483 340Q711 236 860 217V340"/>
+ <path fill="#0c4137" d="M587 340Q744 264 860 252V340"/>
+ <path fill="#082f2a" d="M700 340Q808 293 860 294V340"/>
+ <style>@media(prefers-reduced-motion:no-preference){.birds{animation:drift 4s ease-in-out both}@keyframes drift{from{transform:translate(-60px,14px)}}}</style>
+</svg>

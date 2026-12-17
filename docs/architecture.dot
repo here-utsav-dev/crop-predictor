@@ -1,0 +1,34 @@
+digraph Sprout {
+  graph [bgcolor="#f7faf7", pad=.35, nodesep=.34, ranksep=.46, fontname="DejaVu Sans", fontcolor="#114438", labelloc=t, label="SPROUT    /    Production recommendation pipeline\n ", fontsize=20]
+  node [shape=box, style="filled,rounded", color="#bad5cc", fillcolor=white, fontname="DejaVu Sans", fontsize=12, fontcolor="#103d34", margin=".19,.13"]
+  edge [color="#59867b", arrowsize=.65, fontname="DejaVu Sans", fontsize=10, fontcolor="#375951"]
+  browser [label="01   Browser   ·   Leaflet\nCoordinates + optional field", fillcolor="#114438", fontcolor=white]
+  api [label="02   POST /api/recommend\nValidate coordinates  ·  start parallel work", fillcolor="#d4efb6"]
+  browser -> api
+  site [label="NASA POWER → SoilGrids\nClimate normals + surface pH",fillcolor="#ffeac2"]
+  nearby [label="Places + district polygons\nName and planted hectares",fillcolor="#dcebf9"]
+  map [label="MapSPAM 2020\n0.25° grid  ·  area shares",fillcolor="#dcebf9"]
+  api -> site
+  api -> nearby
+  api -> map
+  {rank=same;site;nearby;map}
+  model [label="03   Node inference\nScale → dense layers → softmax\nTemperature guard + wet quarter"]
+  exa [label="Exa MCP search\nFilter local excerpts",fillcolor="#ffeac2"]
+  groq [label="Groq review\nValidate IDs, advice and citations",fillcolor="#ffeac2"]
+  site -> model
+  nearby -> exa [style=dashed,label="place names"]
+  exa -> groq [style=dashed,label="0–5 excerpts"]
+  model -> groq [style=dashed,label="conditions only"]
+  ranker [label="04   Fusion by crop ID\nRank points + source weights → top five",fillcolor="#d4efb6"]
+  model -> ranker [label="model ranks"]
+  groq -> ranker [style=dashed,label="accepted ranks"]
+  map -> ranker [label="shares"]
+  comparison [label="District comparison\nTop five by hectares"]
+  nearby -> comparison
+  results [label="05   Browser   ·   Results and guides\nCompare evidence  ·  inspect warnings  ·  open guide",fillcolor="#114438",fontcolor=white]
+  comparison -> results
+  ranker -> results
+  {rank=same;ranker;comparison}
+  key [shape=plaintext,style="",label="Blue = packaged data     /     Gold = external service     /     Dashed = optional AI path",fontsize=11]
+  results -> key [style=invis]
+}
