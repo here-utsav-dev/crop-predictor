@@ -561,8 +561,10 @@ footer > a:last-child {
     gap: 15px;
   }
   .topbar nav {
-    gap: 15px;
+    gap: 12px;
     font-size: 11px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
   .intro {
     padding: 32px 0;
@@ -920,5 +922,21 @@ button, .primary span, .topbar a, input, select {
 }
 
 
-.lang-toggle{margin-left:auto;margin-right:12px;border:1px solid #c9d8c3;background:#fff;color:#1f4d3a;padding:8px 12px;border-radius:999px;font:inherit;cursor:pointer}
-.lang-toggle:hover{background:#f3f8f1}
+.lang-toggle{border:1px solid #1f4d3a;background:#1f4d3a;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px/1 inherit;cursor:pointer;white-space:nowrap;min-width:84px}
+.lang-toggle:hover{background:#2a654d}
+.topbar nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+@media (max-width: 680px){
+  .topbar{flex-wrap:wrap;padding:10px 0;height:auto}
+  .topbar nav{margin-left:0;width:100%;justify-content:space-between}
+  .lang-toggle{padding:7px 10px}
+  .location-tools{flex-direction:column;align-items:flex-start}
+  .coordinates{grid-template-columns:1fr}
+  .conditions{grid-template-columns:1fr 1fr}
+  .crop{grid-template-columns:auto 1fr auto;gap:10px}
+  .crop-score{max-width:40%;font-size:12px}
+}
+@media (max-width: 420px){
+  .conditions{grid-template-columns:1fr}
+  .crop{grid-template-columns:auto 1fr;gap:8px}
+  .crop-score{grid-column:2;justify-self:start;max-width:100%}
+}

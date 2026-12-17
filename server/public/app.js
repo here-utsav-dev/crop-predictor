@@ -25,18 +25,18 @@ function message(text, error = false) {
 function setLoading(loading) {
   submit.disabled = loading;
   submit.firstElementChild.textContent = loading
-    ? "जाँच हुँदैछ…"
-    : ui("btn.compare","बाली तुलना गर्नुहोस्").replace(/<[^>]+>/g,'').replace('→','').trim();
+    ? (lang==='ne'?"जाँच हुँदैछ…":"Checking conditions…")
+    : (lang==='ne'?"बाली तुलना गर्नुहोस्":"Compare crops");
   document
     .querySelector(".results-panel")
     .setAttribute("aria-busy", String(loading));
   empty.classList.toggle("loading", loading);
   document.querySelector("#empty-title").textContent = loading
-    ? "यस स्थानको जाँच हुँदैछ…"
-    : ui("empty.title","तपाईंको नतिजा यहाँ देखिनेछ।");
+    ? (lang==='ne'?"यस स्थानको जाँच हुँदैछ…":"Checking this location…")
+    : ui("empty.title", lang==='ne'?"तपाईंको नतिजा यहाँ देखिनेछ।":"Your results will appear here.");
   document.querySelector("#empty-copy").textContent = loading
-    ? "हावापानी र माटो डेटा ल्याइँदैछ। केही सेकेन्ड लाग्न सक्छ।"
-    : "स्थान छान्नुहोस् र बाली तुलना गर्नुहोस् थिच्नुहोस्।";
+    ? (lang==='ne'?"हावापानी र माटो डेटा ल्याइँदैछ। केही सेकेन्ड लाग्न सक्छ।":"Fetching climate and soil data. This usually takes a few seconds.")
+    : ui("empty.copy", lang==='ne'?"स्थान छान्नुहोस् र बाली तुलना गर्नुहोस् थिच्नुहोस्।":"Choose a spot and select Compare crops.").replace(/<[^>]+>/g,'');
 }
 
 function resetResults() {
@@ -47,8 +47,8 @@ function resetResults() {
   setLoading(false);
   empty.hidden = false;
   results.hidden = true;
-  subtitle.textContent = "हावापानी र माटो pH का आधारमा।";
-  message(ui("status.updated","स्थान अद्यावधिक भयो। नयाँ नतिजाका लागि बाली तुलना गर्नुहोस् थिच्नुहोस्।"));
+  subtitle.textContent = ui("s2.copy", lang==='ne'?"हावापानी र माटोका आधारमा।":"Based on climate and soil.");
+  message(ui("status.updated", lang==='ne'?"स्थान अद्यावधिक भयो। नयाँ नतिजाका लागि बाली तुलना गर्नुहोस् थिच्नुहोस्।":"Location updated. Select Compare crops to get new results."));
 }
 
 function coordinates() {
