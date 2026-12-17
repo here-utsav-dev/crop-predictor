@@ -1,6 +1,15 @@
 import { getCropGuide, fieldTips, plantingMethods } from "./crop-guides.js";
+import { cropLabel } from "./i18n.js";
 
 const guidePanel = document.querySelector("#farming-guide");
+function lang(){ return localStorage.getItem("lang") || "ne"; }
+const stepNe = {
+  "Plan the site and season":"ठाउँ र मौसमको योजना",
+  "Prepare and plant":"तयारी र रोपाइँ",
+  "Manage water":"पानी व्यवस्थापन",
+  "Care for the crop":"बाली हेरचाह",
+  "Harvest":"कटानी"
+};
 let selectedCropButton;
 
 export function closeGuide(restoreFocus = false) {
@@ -27,8 +36,9 @@ export function openGuide(crop, button, context) {
   selectedCropButton = button;
   button.setAttribute("aria-expanded", "true");
   const title = document.querySelector("#guide-title");
-  title.textContent = `How to grow ${guide.name.toLowerCase()}`;
-  document.querySelector("#guide-system").textContent = guide.system;
+  const label = cropLabel(crop, lang());
+  title.textContent = lang()==='ne' ? `${label.main} कसरी उब्जाउने` : `How to grow ${guide.name.toLowerCase()}`;
+  document.querySelector("#guide-system").textContent = label.sub ? `${label.sub} · ${guide.system}` : guide.system;
   const { data, lat, lon } = context;
   const choice = data.crops.find(item => item.crop === crop);
 
@@ -49,10 +59,21 @@ export function openGuide(crop, button, context) {
       number.textContent = String(index + 1).padStart(2, "0");
       const content = document.createElement("div");
       const heading = document.createElement("h3");
-      heading.textContent = step.title;
+      const ne = stepNe[step.title];
+      if (lang()==='ne' && ne) {
+        heading.textContent = ne;
+        const sub = document.createElement("div");
+        sub.className = "step-sub";
+        sub.textContent = step.title;
+        content.append(heading, sub);
+      } else {
+        heading.textContent = step.title;
+        if (ne) { const sub = document.createElement("div"); sub.className="step-sub"; sub.textContent = ne; content.append(heading, sub); }
+        else content.append(heading);
+      }
       const text = document.createElement("p");
       text.textContent = step.text;
-      content.append(heading, text);
+      content.append(text);
       if (index === 1) {
         const technique = document.createElement("p");
         technique.textContent = plantingMethods[crop];

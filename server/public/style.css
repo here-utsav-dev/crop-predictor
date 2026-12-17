@@ -395,6 +395,8 @@ h2 {
   font-size: 15px;
   font-weight: 600;
 }
+.crop-name strong{font-weight:700}
+.crop-name-sub{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px;letter-spacing:.2px}
 .crop-action {
   display: block;
   margin-top: 2px;
@@ -677,6 +679,7 @@ footer > a:last-child {
 .guide-step-number { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: #e6ecde; font: 600 13px var(--sans); color: var(--green); }
 .guide-steps h3 { font: 23px/1.4 var(--serif); }
 .guide-steps p { font-size: 14px; line-height: 1.65; }
+.step-sub{font-size:12px;color:var(--muted);margin:2px 0 8px;font-weight:500;}
 .guide-steps p + p { margin-top: 9px; color: var(--ink); }
 @media (max-width: 760px) {
   .guide-body { display: flex; flex-direction: column; gap: 20px; align-items: stretch; }

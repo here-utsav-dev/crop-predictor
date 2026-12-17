@@ -1,6 +1,6 @@
 import { getCropGuide } from "./crop-guides.js";
 import { openGuide, closeGuide } from "./guide-panel.js";
-import { t } from "./i18n.js";
+import { t, cropLabel } from "./i18n.js";
 
 let lang = localStorage.getItem("lang") || "ne";
 function ui(key, fallback){ return t(key, lang) || fallback; }
@@ -241,7 +241,16 @@ function render(response, lat, lon, local = Boolean(response.region && !response
     rank.textContent = String(index + 1).padStart(2, "0");
     const name = document.createElement("span");
     name.className = "crop-name";
-    name.textContent = getCropGuide(crop.crop)?.name ?? crop.crop.replaceAll("_", " ");
+    const label = cropLabel(crop.crop, lang);
+    const main = document.createElement("strong");
+    main.textContent = label.main;
+    name.append(main);
+    if (label.sub) {
+      const sub = document.createElement("small");
+      sub.className = "crop-name-sub";
+      sub.textContent = " " + label.sub;
+      name.append(sub);
+    }
     const action = document.createElement("span");
     action.className = "crop-action";
     action.textContent = lang==='ne' ? "उब्जाउने मार्गदर्शन →" : "Growing guide →";

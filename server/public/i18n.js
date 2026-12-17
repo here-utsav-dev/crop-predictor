@@ -79,4 +79,19 @@ export const dict = {
   }
 };
 
+export const cropNameNe = {
+  rice:'धान', maize:'मकै', chickpea:'चना', kidneybeans:'राजमा', pigeonpeas:'रहर',
+  mothbeans:'मोठ', mungbean:'मुंग', blackgram:'मास', lentil:'मसुर', pomegranate:'अनार',
+  banana:'केरा', mango:'आँप', grapes:'अंगुर', watermelon:'तरबुजा', muskmelon:'खरबुजा',
+  apple:'स्याउ', orange:'सुन्तला', papaya:'मेवा', coconut:'नरिवल', cotton:'कपास',
+  jute:'जुट', coffee:'कफी'
+};
+
+export function cropLabel(id, lang){
+  const en = id.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+  const ne = cropNameNe[id];
+  if (lang === 'en') return {main: en, sub: ne || ''};
+  return {main: ne || en, sub: ne ? en : ''};
+}
+
 export function t(key, lang){ return (dict[lang] && dict[lang][key]) || (dict.en && dict.en[key]) || null; }
