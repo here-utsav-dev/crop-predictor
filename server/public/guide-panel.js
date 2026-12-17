@@ -1,6 +1,6 @@
 import { getCropGuide, fieldTips, plantingMethods } from "./crop-guides.js";
 import { cropLabel } from "./i18n.js";
-import { systemNe, stepTextNe } from "./guide-ne.js";
+import { systemNe, stepTextNe, methodNe, fieldTipNe } from "./guide-ne.js";
 
 const guidePanel = document.querySelector("#farming-guide");
 function lang(){ return localStorage.getItem("lang") || "ne"; }
@@ -44,7 +44,8 @@ export function openGuide(crop, button, context) {
   const { data, lat, lon } = context;
   const choice = data.crops.find(item => item.crop === crop);
 
-  document.querySelector("#field-tip").textContent = fieldTips[crop];
+  const tip = (lang()==='ne' && fieldTipNe[crop]) ? fieldTipNe[crop] : fieldTips[crop];
+  document.querySelector("#field-tip").textContent = tip;
   renderRain(data.months);
   const ne = lang()==='ne';
   document.querySelector("#guide-location").textContent = [
@@ -80,7 +81,8 @@ export function openGuide(crop, button, context) {
       content.append(text);
       if (index === 1) {
         const technique = document.createElement("p");
-        technique.textContent = plantingMethods[crop];
+        const method = plantingMethods[crop];
+        technique.textContent = (lang()==='ne' && methodNe[crop]) ? methodNe[crop] : method;
         content.append(technique);
       }
       item.append(number, content);
@@ -90,6 +92,32 @@ export function openGuide(crop, button, context) {
   const source = document.querySelector("#guide-source");
   source.href = guide.source.url;
   source.textContent = `${guide.source.title} ↗`;
+  let exa = document.querySelector("#guide-exa");
+  if (!exa) {
+    exa = document.createElement("a");
+    exa.id = "guide-exa";
+    exa.target = "_blank";
+    exa.rel = "noopener noreferrer";
+    source.insertAdjacentElement("afterend", exa);
+  }
+  const q = encodeURIComponent(`${guide.name} farming procedure local climate atmosphere temperature ${Math.round(data.temperature)}C humidity ${Math.round(data.humidity)}% soil pH ${data.ph.toFixed(1)} Nepal`);
+  exa.href = `https://exa.ai/search?q=${q}`;
+  exa.textContent = neMode ? "Exa मा विस्तृत प्रक्रिया खोज्नुहोस् ↗" : "Search detailed procedure on Exa ↗";
+  const h3s = guidePanel.querySelectorAll("h3[data-i18n]");
+  // keep static labels handled by applyLang on page, but also update guide-specific headings
+  const neMode = lang()==='ne';
+  const hmap = neMode
+    ? {"Local conditions":"स्थानीय अवस्था","Rain pattern":"वर्षा ढाँचा","Planting method":"रोपाइँ/छर्ने विधि","Field note":"खेत नोट","Rain through the year":"वर्षभरि वर्षा","खेत टिप":"खेत टिप","वर्षभरि वर्षा":"वर्षभरि वर्षा"}
+    : {"स्थानीय अवस्था":"Local conditions","वर्षा ढाँचा":"Rain pattern","रोपाइँ/छर्ने विधि":"Planting method","खेत नोट":"Field note","Rain through the year":"Rain through the year","खेत टिप":"Field note","वर्षभरि वर्षा":"Rain through the year"};
+  guidePanel.querySelectorAll('h3').forEach(h=>{ if(hmap[h.textContent]) h.textContent = hmap[h.textContent]; });
+  const footer = guidePanel.querySelector('.guide-footer p');
+  if (footer) footer.textContent = neMode
+    ? 'यो यस बालीको सामान्य मार्गदर्शन हो। रोपाइँ मिति, जात, दूरी र इनपुट दर स्थानीय कृषि कार्यालयसँग पुष्टि गर्नुहोस्। यी नोट तपाईंको खेतको विशेष योजना होइनन्।'
+    : 'This is general crop guidance. Confirm planting dates, varieties, spacing, and input rates with local agricultural extension. These notes are not a field-specific plan.';
+  const close = document.querySelector('#close-guide');
+  if (close) close.textContent = neMode ? 'बन्द ×' : 'Close ×';
+  const rainSmall = document.querySelector('#rain-profile small');
+  if (rainSmall) rainSmall.textContent = neMode ? 'NASA POWER · महिनाको औसत दैनिक वर्षा' : 'NASA POWER · average daily rainfall by month';
   guidePanel.hidden = false;
   guidePanel.scrollIntoView({
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -108,7 +136,8 @@ function renderRain(months) {
   const bars = document.querySelector("#rain-bars");
   bars.replaceChildren();
   const summary = document.querySelector("#rain-summary");
-  summary.textContent = peak ? "Peak rainfall · " + peak.toFixed(1) + " mm/day" : "No recorded rainfall";
+  const ne = (localStorage.getItem("lang")||"ne")==='ne';
+  summary.textContent = peak ? (ne?"अधिकतम वर्षा · ":"Peak rainfall · ") + peak.toFixed(1) + (ne?" मिमी/दिन":" mm/day") : (ne?"वर्षा रेकर्ड छैन":"No recorded rainfall");
   for (const {month, dailyRainMm} of months) {
     const bar = document.createElement("span");
     const label = month + " · " + dailyRainMm.toFixed(1) + " mm/day";
