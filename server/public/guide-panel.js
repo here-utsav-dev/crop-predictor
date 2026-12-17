@@ -1,5 +1,6 @@
 import { getCropGuide, fieldTips, plantingMethods } from "./crop-guides.js";
 import { cropLabel } from "./i18n.js";
+import { systemNe, stepTextNe } from "./guide-ne.js";
 
 const guidePanel = document.querySelector("#farming-guide");
 function lang(){ return localStorage.getItem("lang") || "ne"; }
@@ -38,18 +39,20 @@ export function openGuide(crop, button, context) {
   const title = document.querySelector("#guide-title");
   const label = cropLabel(crop, lang());
   title.textContent = lang()==='ne' ? `${label.main} कसरी उब्जाउने` : `How to grow ${guide.name.toLowerCase()}`;
-  document.querySelector("#guide-system").textContent = label.sub ? `${label.sub} · ${guide.system}` : guide.system;
+  const sys = (lang()==='ne' && systemNe[guide.system]) ? systemNe[guide.system] : guide.system;
+  document.querySelector("#guide-system").textContent = label.sub ? `${label.sub} · ${sys}` : sys;
   const { data, lat, lon } = context;
   const choice = data.crops.find(item => item.crop === crop);
 
   document.querySelector("#field-tip").textContent = fieldTips[crop];
   renderRain(data.months);
+  const ne = lang()==='ne';
   document.querySelector("#guide-location").textContent = [
     [lat, lon].map(n => n.toFixed(4) + "°").join(", "),
-    Number.isFinite(data.elevation) ? Math.round(data.elevation) + " m elevation" : "",
-    data.temperature.toFixed(1) + " °C annual mean",
-    Math.round(data.humidity) + "% humidity",
-    data.ph_is_default ? "Soil pH unknown" : "Soil pH " + data.ph.toFixed(1),
+    Number.isFinite(data.elevation) ? Math.round(data.elevation) + (ne?" मि उचाइ":" m elevation") : "",
+    data.temperature.toFixed(1) + (ne?" °C वार्षिक औसत":" °C annual mean"),
+    Math.round(data.humidity) + (ne?"% आर्द्रता":"% humidity"),
+    data.ph_is_default ? (ne?"माटो pH अज्ञात":"Soil pH unknown") : (ne?"माटो pH ":"Soil pH ") + data.ph.toFixed(1),
   ].filter(Boolean).join("  ·  ");
   document.querySelector("#guide-steps").replaceChildren(
     ...guide.steps.map((step, index) => {
@@ -72,7 +75,8 @@ export function openGuide(crop, button, context) {
         else content.append(heading);
       }
       const text = document.createElement("p");
-      text.textContent = step.text;
+      const neText = (stepTextNe[crop] || [])[index];
+      text.textContent = (lang()==='ne' && neText) ? neText : step.text;
       content.append(text);
       if (index === 1) {
         const technique = document.createElement("p");
