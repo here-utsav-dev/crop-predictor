@@ -19,12 +19,12 @@
     <script type="module" src="/app.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#location-form">स्थानमा जानुहोस्</a>
+    <a class="skip-link" href="#location-form" data-i18n="skip">स्थानमा जानुहोस्</a>
     <header class="topbar">
       <a class="brand" href="/" aria-label="Sprout home"
         >sprout<span>.</span></a
       >
-      <nav aria-label="मुख्य नेभिगेसन">
+      <nav aria-label="Main navigation">
         <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">English</button>
         <a href="#how-it-works" data-i18n="nav.about">बारेमा</a>
         <a
@@ -39,32 +39,35 @@
     <main>
       <section class="intro" aria-labelledby="page-title">
         <div>
-          <p class="eyebrow" data-i18n="intro.eyebrow">CROP PLANNER</p>
-          <h1 id="page-title" data-i18n-html="intro.title">What should you<br /><em>grow here?</em></h1>
+          <p class="eyebrow" data-i18n="intro.eyebrow">बाली योजनाकार</p>
+          <h1 id="page-title" data-i18n-html="intro.title">यहाँ तपाईंले<br /><em>के लगाउने?</em></h1>
           <p class="intro-copy" data-i18n="intro.copy">
-            Compare local crops, explore growing conditions and get a step-by-step planting guide.
+            स्थानीय बालीहरू तुलना गर्नुहोस्, उब्जाउने अवस्था हेर्नुहोस्, र चरण-दर-चरण रोपाइँ मार्गदर्शन पाउनुहोस्।
           </p>
         </div>
         <img class="valley" src="/valley.svg" alt="" />
       </section>
 
       <section class="workspace" aria-label="Crop planner">
-        <div class="location-panel">
+        <div class="map-panel">
           <div class="panel-heading">
             <span class="step">01</span>
             <div>
-              <h2>Choose a location</h2>
-              <p>Click the map, drag the pin, or enter coordinates.</p>
+              <h2 data-i18n="s1.title">स्थान छान्नुहोस्</h2>
+              <p data-i18n="s1.copy">नक्सामा क्लिक गर्नुहोस्, पिन तान्नुहोस्, वा निर्देशांक लेख्नुहोस्।</p>
             </div>
           </div>
           <div class="map-wrap">
             <div id="map" aria-label="Location map"></div>
-            <span class="map-hint">Click to move the pin</span>
+            <span class="map-hint" data-i18n="map.hint">पिन सार्न क्लिक गर्नुहोस्</span>
           </div>
+        </div>
+
+        <div class="location-panel">
           <form id="location-form">
             <div class="coordinates">
               <label for="lat"
-                >Latitude<input
+                ><span data-i18n="label.lat">अक्षांश</span><input
                   id="lat"
                   name="lat"
                   type="number"
@@ -75,7 +78,7 @@
                   value="27.60"
               /></label>
               <label for="lon"
-                >Longitude<input
+                ><span data-i18n="label.lon">देशान्तर</span><input
                   id="lon"
                   name="lon"
                   type="number"
@@ -87,16 +90,16 @@
               /></label>
             </div>
             <div class="location-tools">
-              <button type="button" id="locate">Use my location</button>
-              <button type="button" id="chitwan">
+              <button type="button" id="locate" data-i18n="btn.locate">मेरो स्थान प्रयोग गर्नुहोस्</button>
+              <button type="button" id="chitwan" data-i18n="btn.example">
                 उदाहरण: चितवन, नेपाल
               </button>
             </div>
             <button class="primary" id="submit" type="submit">
-              <span >बाली तुलना गर्नुहोस्</span><span aria-hidden="true">→</span>
+              <span data-i18n="btn.compareLabel">बाली तुलना गर्नुहोस्</span><span aria-hidden="true">→</span>
             </button>
           </form>
-          <p id="status" class="status" role="status" aria-live="polite">
+          <p id="status" class="status" role="status" aria-live="polite" data-i18n="status.default">
             चितवन छानिएको छ। अर्को ठाउँ जाँच्न पिन सार्नुहोस्।
           </p>
         </div>
@@ -105,8 +108,8 @@
           <div class="panel-heading">
             <span class="step">02</span>
             <div>
-              <h2 >बाली सुझावहरू</h2>
-              <p id="result-subtitle" >हावापानी र माटोका आधारमा।</p>
+              <h2 data-i18n="s2.title">बाली सुझावहरू</h2>
+              <p id="result-subtitle" data-i18n="s2.copy">हावापानी र माटोका आधारमा।</p>
             </div>
           </div>
           <div id="empty-state" class="empty-state">
@@ -123,31 +126,31 @@
               <path d="M26 115H178M71 125H130" stroke="#164e3b" stroke-width="3" stroke-linecap="round"/>
               <path d="M30 67v12m-6-6h12m134-8v14m-7-7h14M77 14v10m-5-5h10" stroke="#d69a31" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <h3 id="empty-title">तपाईंको नतिजा यहाँ देखिनेछ।</h3>
-            <p id="empty-copy">
+            <h3 id="empty-title" data-i18n="empty.title">तपाईंको नतिजा यहाँ देखिनेछ।</h3>
+            <p id="empty-copy" data-i18n-html="empty.copy">
               स्थान छान्नुहोस् र <strong>बाली तुलना गर्नुहोस्</strong> थिच्नुहोस्।<br />पछि बालीमा क्लिक गरेर उब्जाउने मार्गदर्शन पढ्नुहोस्।
             </p>
-            <span class="empty-note" >खाता आवश्यक छैन</span>
+            <span class="empty-note" data-i18n="empty.note">खाता आवश्यक छैन</span>
           </div>
           <div id="results" hidden>
-            <p class="section-label" >वार्षिक औसत</p>
+            <p class="section-label" data-i18n="label.annual">वार्षिक औसत</p>
             <div id="conditions" class="conditions"></div>
             <p id="range-warning" class="soil-note" hidden></p>
             <div id="rank-mode" hidden>
-              <button type="button" aria-pressed="true" >जिल्लाका बाली</button>
-              <button type="button" aria-pressed="false" >सिफारिसहरू</button>
+              <button type="button" aria-pressed="true" data-i18n="mode.district">जिल्लाका बाली</button>
+              <button type="button" aria-pressed="false" data-i18n="mode.reco">सिफारिसहरू</button>
             </div>
             <div id="district-summary" hidden>
               <h3></h3><p></p><a target="_blank" rel="noopener noreferrer" data-i18n="district.view">बाली अभिलेख हेर्नुहोस् ↗</a>
             </div>
             <div class="list-heading">
-              <span >सिफारिस गरिएका बाली</span><span>स्कोर</span>
+              <span data-i18n="list.reco">सिफारिस गरिएका बाली</span><span data-i18n="list.score">स्कोर</span>
             </div>
             <ol id="crop-list"></ol>
-            <p class="guide-hint">
+            <p class="guide-hint" data-i18n="guide.hint">
               रोपाइँ, पानी र कटानी नोटका लागि बाली छान्नुहोस्।
             </p>
-            <p id="soil-note" class="soil-note" hidden>
+            <p id="soil-note" class="soil-note" hidden data-i18n="soil.note">
               माटोको डेटा उपलब्ध भएन। यी नतिजामा पूर्वनिर्धारित pH 6.5 प्रयोग गरिएको छ।
             </p>
           </div>
@@ -225,7 +228,7 @@
     </main>
     <footer>
       <a class="brand" href="/">sprout<span>.</span></a>
-      <span>A Hack Club project</span>
+      <span data-i18n="footer.note">A Hack Club project</span>
       <a
         href="https://github.com/hackergod957/cropPredictor"
         target="_blank"

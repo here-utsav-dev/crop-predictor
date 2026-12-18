@@ -138,18 +138,24 @@ h1 em {
 .workspace {
   display: grid;
   grid-template-columns: 1.08fr 1fr;
+  grid-template-areas:
+    "map results"
+    "form results";
   border: 1px solid var(--line);
   background: var(--white);
 }
+.map-panel { grid-area: map; min-width: 0; padding: 25px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .location-panel,
 .results-panel {
   min-width: 0;
   padding: 25px;
 }
 .location-panel {
+  grid-area: form;
   border-right: 1px solid var(--line);
 }
 .results-panel {
+  grid-area: results;
   display: flex;
   flex-direction: column;
   background: #f9f9f1;
@@ -179,7 +185,7 @@ h2 {
   margin: 0;
 }
 .map-wrap {
-  height: 320px;
+  height: 420px;
   position: relative;
   background: #e4e9dc;
 }
@@ -574,7 +580,9 @@ footer > a:last-child {
   }
   .workspace {
     grid-template-columns: 1fr;
+    grid-template-areas: "map" "form" "results";
   }
+  .map-panel { border-right: 0; }
   .location-panel {
     border-right: 0;
     border-bottom: 1px solid var(--line);
